@@ -1,26 +1,32 @@
-![Olivia113357 • A pixel cat watches the moon above a lakeside cabin](./night.svg)
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./art/about-small-dark.svg">
+  <source media="(max-width: 640px)" srcset="./art/about-small-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./art/about-dark.svg">
+  <img width="100%" alt="Gia Bảo • Xin chào! I’m exploring programming. I like turning code into pixel art. I hid a puzzle in my name. Git, HTML, Python and C++." src="./art/about-light.svg">
+</picture>
 
-## Xin chào 👋
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./art/puzzle-dark.svg">
+  <img width="100%" alt="Name puzzle • GIABAO" src="./art/puzzle-light.svg">
+</picture>
 
-I’m exploring different areas of programming and figuring out what I enjoy building. Here’s a little puzzle hidden in my username.
+### How many ways can you rearrange `GIABAO`?
 
-### How many ways can you rearrange `113357`?
-
-Count the original order too. Swapping identical digits doesn’t count as a new arrangement.
+Drop the space and the accent in **Gia Bảo**. Use all six letters and count the original order too.
 
 <details>
 <summary>Hint</summary>
 
-Start with six different digits. Now imagine you can’t tell the two ones apart. What happens when you do the same for the threes?
+If you swap the two A’s, does the word change?
 
 </details>
 
 <details>
 <summary>Show the answer</summary>
 
-**180 arrangements.** There are 6! = 720 ways to arrange six distinct objects. Each arrangement gets counted twice for the two ones and twice again for the two threes. So we get 720 / (2 × 2) = 180.
+**360 arrangements.** Six distinct letters would give us 6! = 720 orders. Swapping the two A’s leaves each arrangement unchanged, so we divide by two.
 
-We can check this in C++. The digits in `113357` are already sorted, so `std::next_permutation` lets us count every distinct arrangement just once.
+Here’s a quick check in C++. Sorting the letters first lets us start with the smallest arrangement.
 
 ```cpp
 #include <algorithm>
@@ -28,15 +34,25 @@ We can check this in C++. The digits in `113357` are already sorted, so `std::ne
 #include <string>
 
 int main() {
-    std::string digits = "113357";
+    std::string letters = "GIABAO";
+    auto first = letters.begin();
+    auto last = letters.end();
+    std::sort(first, last);
+
     int count = 0;
     do {
         ++count;
-    } while (std::next_permutation(
-        digits.begin(), digits.end()));
+    } while (std::next_permutation(first, last));
 
     std::cout << count << '\n';
 }
 ```
 
 </details>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./art/push-small-dark.svg">
+  <source media="(max-width: 640px)" srcset="./art/push-small-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./art/push-dark.svg">
+  <img width="100%" alt="git push origin main • Everything up-to-date" src="./art/push-light.svg">
+</picture>
