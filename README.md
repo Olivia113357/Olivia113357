@@ -5,7 +5,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./art/stats-dark.svg">
-  <img width="100%" alt="Past year: 30 contributions, 15 commits. 0 stars, 0 followers. Current streak: 1d, longest: 2d." src="./art/stats-light.svg">
+  <img width="100%" alt="Past year: 32 contributions, 17 commits. 0 stars, 0 followers. Current streak: 1d, longest: 2d." src="./art/stats-light.svg">
 </picture>
 
 <details>
